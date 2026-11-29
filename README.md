@@ -1,7 +1,7 @@
 # Taylor Bank keep-awake
 
 Pings https://taylor-envelopes.onrender.com/healthz so the free Render service
-does not spin down during **7:00 AM – 7:00 PM America/Denver, Monday–Saturday**.
+does not spin down during **12:00 PM – 7:00 PM America/Denver, Monday–Saturday**.
 
 ## Status (verified 2026-11-06)
 
