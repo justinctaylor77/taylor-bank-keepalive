@@ -1,4 +1,4 @@
-# Keep Taylor Bank (Render free) awake Mon–Sat 7am–7pm America/Denver.
+# Keep Taylor Bank (Render free) awake Mon–Sat noon–7pm America/Denver.
 # GitHub Actions `schedule` is best-effort. A timezone-aware cron also produced
 # zero schedule runs on the first expected tick after re-register; this version
 # uses the long-supported UTC cron form (offset minutes) and filters in-job.
@@ -8,7 +8,7 @@ name: Keep Taylor Bank awake
 on:
   schedule:
     # Every 10 minutes, offset from :00/:10/:20 (GitHub docs: avoid top-of-hour drops).
-    # In-job America/Denver filter enforces Mon–Sat 06:50–18:59.
+    # In-job America/Denver filter enforces Mon–Sat 11:50–18:59.
     - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
 
@@ -32,8 +32,8 @@ jobs:
           hm=$((10#$(date +%H%M)))  # HHMM
           echo "Denver now: $(date '+%F %T %Z') dow=$dow hm=$hm event=${GITHUB_EVENT_NAME:-unknown}"
 
-          # Mon–Sat and 06:50–18:59 inclusive (warm by 7:00, last ping ~18:57)
-          if [ "$dow" -lt 1 ] || [ "$dow" -gt 6 ] || [ "$hm" -lt 650 ] || [ "$hm" -gt 1859 ]; then
+          # Mon–Sat and 11:50–18:59 inclusive (warm by noon, last ping ~18:57)
+          if [ "$dow" -lt 1 ] || [ "$dow" -gt 6 ] || [ "$hm" -lt 1150 ] || [ "$hm" -gt 1859 ]; then
             echo "Outside bank hours — skipping ping."
             exit 0
           fi
